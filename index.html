@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ProjectHub — Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">
+        <svg width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <rect x="8" y="8" width="84" height="84" rx="16" fill="#2563EB"/>
+          <text x="50%" y="62%" font-size="48" font-family="sans-serif" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+        </svg>
+        <div class="brand">
+          <div class="brand-title">3itc</div>
+          <div class="brand-sub">ProjectHub</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item active" href="#">Dashboard</a>
+        <a class="nav-item" href="#">Proyek</a>
+        <a class="nav-item" href="#">Task Board</a>
+        <a class="nav-item" href="#">Jadwal</a>
+        <a class="nav-item" href="#">Tim & Users</a>
+      </nav>
+
+      <div class="sidebar-footer">Admin</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="search">
+          <input id="search" placeholder="Cari proyek, task, atau anggota tim..." />
+        </div>
+        <div class="user">
+          <button id="new-project-btn" class="btn-primary">Proyek Baru</button>
+          <div class="welcome">Selamat Pagi, <strong>tubagus</strong> 👋</div>
+          <div class="avatar">T</div>
+        </div>
+      </header>
+
+      <section class="container">
+        <div class="info">
+          <div class="card-stats">
+            <div class="card stat">
+              <div class="stat-title">Total Proyek</div>
+              <div class="stat-value" id="total-projects">0</div>
+            </div>
+            <div class="card stat">
+              <div class="stat-title">Task Aktif</div>
+              <div class="stat-value" id="active-tasks">0</div>
+            </div>
+            <div class="card stat">
+              <div class="stat-title">Anggota Tim</div>
+              <div class="stat-value" id="team-count">0</div>
+            </div>
+            <div class="card stat">
+              <div class="stat-title">Deadline Minggu Ini</div>
+              <div class="stat-value" id="deadline-week">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card wide">
+            <div class="card-header">Proyek Terkini <a class="link" href="#">Lihat Semua</a></div>
+            <div class="card-body" id="projects-list">
+              <div class="empty">Belum ada proyek. Mulai dengan membuat proyek baru!</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Task Mendatang <a class="link" href="#">Lihat Semua</a></div>
+            <div class="card-body empty">Belum ada task mendatang</div>
+          </div>
+
+          <div class="card small">
+            <div class="card-header">Produktivitas</div>
+            <div class="card-body">
+              <div class="meta">Task diselesaikan <span class="muted">0</span></div>
+              <div class="meta">Rata-rata per hari <span class="muted">0</span></div>
+              <div class="meta">Peningkatan <span class="muted">0%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal create project -->
+      <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <h3 id="modal-title">Buat Proyek Baru</h3>
+          <form id="project-form">
+            <div class="field">
+              <label for="project-name">Nama Proyek</label>
+              <input id="project-name" required />
+            </div>
+            <div class="field">
+              <label for="project-desc">Deskripsi (opsional)</label>
+              <textarea id="project-desc" rows="4"></textarea>
+            </div>
+            <div class="modal-actions">
+              <button type="button" id="cancel-project" class="btn-secondary">Batal</button>
+              <button type="submit" class="btn-primary">Buat Proyek</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
